@@ -1,8 +1,10 @@
 extends Area2D
 
+class_name Ball
 signal in_contact
 
 @export var SPEED = 400 #How fast the ball is moving in Pixel/s
+
 var velocity : Vector2
 var screen_size : Vector2
 var starting_position : Vector2
@@ -41,17 +43,13 @@ func _on_area_entered(area: Area2D) -> void:
 	
 	
 	if (area.name):
-		print("Parent Node exists")
-		print("Parent Name: ", )
-		if area.name == "Player":
+		if area is Player:
 			print("This is Player Signal")
 			velocity.x *= -1
-			print("collided with Player")
 		
-		if area.name == "wall":
+		if area is Wall:
 			velocity.y *= -1
 			print("collided with Wall")
 	else: 
-		print("Parent does not exist")
 		print("No parent Node")
 	

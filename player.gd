@@ -1,5 +1,6 @@
 extends Area2D
 
+class_name Player
 
 @export var SPEED = 400.0 # How fast the player is moving
 var screen_size

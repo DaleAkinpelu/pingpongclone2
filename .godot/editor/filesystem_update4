@@ -1,5 +1,7 @@
+res://wall.tscn
+res://main.tscn
 res://player.tscn
 res://ball.tscn
 res://ball.gd
-res://main.tscn
 res://player.gd
+res://wall.gd
