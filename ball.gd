@@ -9,15 +9,10 @@ var velocity : Vector2
 var screen_size : Vector2
 var starting_position : Vector2
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	screen_size = get_viewport_rect().size
-	starting_position = Vector2(screen_size.x/2, screen_size.y/2)
-	position = Vector2(starting_position)
-	
-	var direction: Vector2 = Vector2(randf_range(-1, 1),randf_range(-1, 1))
-	velocity = Vector2(direction) * SPEED
-	pass # Replace with function body.
+	start()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -50,6 +45,16 @@ func _on_area_entered(area: Area2D) -> void:
 		if area is Wall:
 			velocity.y *= -1
 			print("collided with Wall")
+			
+		if area is Goal:
+			print("Collided with Goal")
 	else: 
 		print("No parent Node")
 	
+func start():
+	screen_size = get_viewport_rect().size
+	starting_position = Vector2(screen_size.x/2, screen_size.y/2)
+	position = Vector2(starting_position)
+	
+	var direction: Vector2 = Vector2(randf_range(-1, 1),randf_range(-1, 1))
+	velocity = Vector2(direction) * SPEED

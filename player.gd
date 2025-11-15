@@ -11,15 +11,7 @@ var new_vector : Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	screen_size = get_viewport_rect().size
-	shape_size = $CollisionShape2D.shape.size
-	position.x = screen_size.y/16
-	position.y = screen_size.y/2
-	
-	shape_size.y/2
-	screen_size.y -= shape_size.y/2
-	new_vector = Vector2(0, shape_size.y/2 )
-	
+	start()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,6 +30,15 @@ func _process(delta: float) -> void:
 	position = position.clamp(new_vector, screen_size)
 	
 	
+func start():
+	screen_size = get_viewport_rect().size
+	shape_size = $CollisionShape2D.shape.size
+	position.x = screen_size.y/16
+	position.y = screen_size.y/2
+	
+	shape_size.y/2
+	screen_size.y -= shape_size.y/2
+	new_vector = Vector2(0, shape_size.y/2 )
 	
 
 
