@@ -1,10 +1,2 @@
-res://wall.tscn
 res://main.tscn
 res://player.tscn
-res://ball.tscn
-res://ball.gd
-res://player.gd
-res://wall.gd
-res://goal.tscn
-res://goal.gd
-res://main.gd
